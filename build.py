@@ -41,7 +41,7 @@ def project(k):
     n = WORK[(k + 1) % len(WORK)]
     return (f'{name} shop drawings | plinthia\n{text}\n<div class="lead"><h1>{name}</h1><p>{text}</p></div>\n<!--main-->\n<section class="band"><div class="in">'
             f'<button class="sheet" data-full="/img/{i}.webp" data-title="{name}" aria-label="Zoom into the sheet"><img src="/img/{i}.webp" alt="{name}: full shop drawing sheet"></button>'
-            f'<div class="proj"><div><h2>On this sheet</h2><p class="credit">Design by others. Shop drawings by plinthia.</p></div><ul>{"".join(f"<li>{v}</li>" for v in views)}</ul></div>'
+            f'<div class="proj"><h2>On this sheet</h2><ul>{"".join(f"<li>{v}</li>" for v in views)}</ul></div>'
             f'<div class="nextp"><a href="/work/">All work</a><a href="/work/{n[0]}/">Next: {n[2]}</a></div></div></section>\n'
             '<section class="band dark"><div class="in end"><h2>Have something like this to draw?</h2><a class="btn" href="/contact/">Request a quote</a></div></section>\n')
 
