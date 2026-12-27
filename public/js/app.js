@@ -18,8 +18,8 @@ const PAPER = new THREE.Color('#f3f4f1');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, powerPreference: 'high-performance' }); }
 catch (e) { $('#fail').hidden = false; throw e; }
-// Full sharpness first; if the device cannot keep up, the picture gets lighter by itself (see frame).
-let sharp = Math.min(devicePixelRatio, coarse ? 2.6 : 2);
+// Full sharpness at rest. While the page moves the picture is lighter, and lighter still if the device cannot keep up (see frame).
+let sharp = Math.min(devicePixelRatio, coarse ? 2.6 : 2), moving = Math.min(sharp, 2), ratio = sharp;
 renderer.setPixelRatio(sharp);
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.shadowMap.enabled = true;
@@ -102,8 +102,7 @@ screen.frustumCulled = false;
 // Camera stops. at: point looked at; az, el: degrees; w, h: inches that must fit; sx, sy: shift of the picture on screen.
 const STOPS = [
   { t: 0,    at: [87, 47, 14],  az: 0,   el: 0,  w: 226, h: 218, fov: 2.2, sy: .07 },
-  { t: .07,  at: [87, 47, 14],  az: 0,   el: 0,  w: 226, h: 218, fov: 2.2, sy: .07 },
-  { t: .14,  at: [87, 42, 4],   az: -34, el: 15, w: 236, h: 185, fov: 24,  sx: .08, sy: .06 },
+  { t: .10,  at: [87, 42, 4],   az: -34, el: 15, w: 236, h: 185, fov: 24,  sx: .08, sy: .06 },
   { t: .20,  at: [87, 42, 4],   az: -40, el: 17, w: 236, h: 185, fov: 26,  sx: .08, sy: .06 },
   { t: .27,  at: [87, 48, 16],  az: 30,  el: 17, w: 290, h: 215, fov: 26,  sx: .10, sy: .05 },
   { t: .335, at: [87, 48, 16],  az: 38,  el: 15, w: 290, h: 215, fov: 26,  sx: .10, sy: .05 },
@@ -116,6 +115,15 @@ const STOPS = [
   { t: .69,  at: [85.4, 61, 3], az: 0,   el: 0,  w: 84,  h: 60,  fov: 34 },
   { t: .725, at: [85.4, 61, 3], az: 0,   el: 0,  w: 10,  h: 8,   fov: 34 },
 ].map(s => ({ sx: 0, sy: 0, ...s }));
+// One smooth curve through all the stops: the camera answers to the first pixel of scroll and does not brake at each stop.
+const LANES = STOPS.map(s => [...s.at, s.az, s.el, s.sx, s.sy, Math.log(s.fov), Math.log(s.w), Math.log(s.h)]);
+const SPEED = LANES.map((lane, i) => lane.map((_, j) => {
+  const slope = n => (LANES[n + 1][j] - LANES[n][j]) / (STOPS[n + 1].t - STOPS[n].t);
+  if (i === 0) return slope(0);
+  if (i === LANES.length - 1) return 0;
+  const p = slope(i - 1), q = slope(i);
+  return p * q <= 0 ? 0 : 2 * p * q / (p + q);
+}));
 const ENTER = .71;
 const camera = new THREE.PerspectiveCamera(30, 1, 1, 12000);
 let W = 1, H = 1;
@@ -123,18 +131,19 @@ const px = { x: 0, y: 0, tx: 0, ty: 0 };
 
 function pose(t) {
   let i = 0; while (i < STOPS.length - 2 && t > STOPS[i + 1].t) i++;
-  const a = STOPS[i], b = STOPS[i + 1], k = step(a.t, b.t, t), mix = (x, y) => x + (y - x) * k;
-  const log = (x, y) => Math.exp(mix(Math.log(x), Math.log(y)));
-  const tall = W / H < .9, fov = log(a.fov, b.fov), tv = Math.tan(fov * Math.PI / 360);
+  const span = STOPS[i + 1].t - STOPS[i].t, k = clamp((t - STOPS[i].t) / span), k2 = k * k, k3 = k2 * k;
+  const [atX, atY, atZ, turn, rise, sX, sY, lf, lw, lh] = LANES[i].map((p, j) => (2 * k3 - 3 * k2 + 1) * p + (k3 - 2 * k2 + k) * span * SPEED[i][j]
+    + (3 * k2 - 2 * k3) * LANES[i + 1][j] + (k3 - k2) * span * SPEED[i + 1][j]);
+  const tall = W / H < .9, fov = Math.exp(lf), tv = Math.tan(fov * Math.PI / 360);
   const depth = clamp((fov - 2.2) / 20), calm = 1 - step(.66, .69, t);
-  const az = (mix(a.az, b.az) + px.x * 5 * depth * calm) * Math.PI / 180, el = (mix(a.el, b.el) + px.y * 2.5 * depth * calm) * Math.PI / 180;
-  const d = Math.max(log(a.h, b.h) / 2 / tv, log(a.w, b.w) / 2 / (tv * W / H));
-  const at = a.at.map((v, j) => mix(v, b.at[j]));
+  const az = (turn + px.x * 5 * depth * calm) * Math.PI / 180, el = (rise + px.y * 2.5 * depth * calm) * Math.PI / 180;
+  const d = Math.max(Math.exp(lh) / 2 / tv, Math.exp(lw) / 2 / (tv * W / H));
+  const at = [atX, atY, atZ];
   camera.fov = fov; camera.aspect = W / H;
   camera.position.set(at[0] + Math.sin(az) * Math.cos(el) * d, Math.max(3, at[1] + Math.sin(el) * d), at[2] + Math.cos(az) * Math.cos(el) * d);
   camera.near = Math.max(.5, d * .04); camera.far = d + 2500;
   camera.lookAt(...at);
-  const sx = tall ? 0 : mix(a.sx, b.sx), sy = tall ? mix(a.sy, b.sy) * .9 + (.06 + .07 * step(.57, .61, t)) * calm : mix(a.sy, b.sy);
+  const sx = tall ? 0 : sX, sy = tall ? sY * .9 + (.06 + .07 * step(.57, .61, t)) * calm : sY;
   camera.setViewOffset(W, H, -sx * W, sy * H, W, H);
   camera.updateProjectionMatrix();
 }
@@ -146,8 +155,11 @@ $('#works').innerHTML = SHEETS.map((s, i) => `<section class="cap ${i % 2 ? 'r' 
 const texts = [...document.querySelectorAll('.cap')].map(e => ({ e, a: +e.dataset.in, b: +e.dataset.out }));
 const part1 = $('#part1'), part2 = $('#part2');
 // The page has two speeds: the unit first, then the drawings, which get more time each.
-const toT = y => { const a = part1.offsetHeight, b = part2.offsetHeight - innerHeight * .7; return y < a ? y / a * first : first + clamp((y - a) / b) * (.965 - first); };
-const toY = t => { const a = part1.offsetHeight, b = part2.offsetHeight - innerHeight * .7; return t < first ? t / first * a : a + (t - first) / (.965 - first) * b; };
+// Heights are measured only when the window changes: reading them on every frame makes the scroll stutter.
+let len1 = 1, len2 = 1, folio = 1;
+const measure = () => { len1 = part1.offsetHeight; len2 = part2.offsetHeight - H * .7; folio = $('#portfolio').offsetTop; };
+const toT = y => y < len1 ? y / len1 * first : first + clamp((y - len1) / len2) * (.965 - first);
+const toY = t => t < first ? t / first * len1 : len1 + (t - first) / (.965 - first) * len2;
 const go = y => scrollTo({ top: y, behavior: still ? 'auto' : 'smooth' });
 const CH = [['Drawing', 0], ['Parts', .3], ['Built', .44], ['Portfolio', '#portfolio']];
 $('#rail').innerHTML = CH.map(c => `<button type="button">${c[0]}</button>`).join('');
@@ -155,7 +167,6 @@ const rail = [...$('#rail').children];
 const place = c => typeof c === 'number' ? toY(c) : $(c).offsetTop;
 rail.forEach((b, i) => b.onclick = () => go(place(CH[i][1])));
 $('.logo').onclick = e => { e.preventDefault(); go(0); };
-if (location.hash === '#portfolio') scrollTo(0, place('#portfolio'));
 $('.start a').onclick = e => { e.preventDefault(); go(place('#portfolio')); };
 $('#go').onclick = () => go(toY(.17));
 $('#more').onclick = () => { const n = [.17, .3, .44, .54, .63, ...SHEETS.map((_, i) => first + (i + .3) * each)].find(t => t > cur + .02); go(n ? toY(n) : place('#portfolio')); };
@@ -169,7 +180,7 @@ function draw(t, words) { // words: update the text only
   U.uSweep.value = t < .345 ? -999 : t > .425 ? 1e5 : -190 + (t - .345) / .08 * 620;
   U.uInk.value = 1;
   U.uOn.value = step(.655, .685, t);
-  unit.notes(1 - step(.075, .115, t));
+  unit.notes(1 - step(.025, .07, t));
   unit.pose(explode, step(.485, .525, t) * (1 - step(.60, .64, t)));
   unit.lights(step(.40, .44, t));
   const inside = t > ENTER;
@@ -186,27 +197,34 @@ function draw(t, words) { // words: update the text only
 
   for (const x of texts) {
     const o = Math.min(x.a < 0 ? 1 : step(x.a, x.a + .012, t), 1 - step(x.b, x.b + .012, t));
-    x.e.style.opacity = o; x.e.style.visibility = o > .01 ? 'visible' : 'hidden';
+    if (o !== x.o) { x.o = o; x.e.style.opacity = o; x.e.style.visibility = o > .01 ? 'visible' : 'hidden'; }
   }
   const show = step(.255, .275, t) * (1 - step(.33, .345, t));
   for (const g of tags) {
-    g.e.style.opacity = show;
+    if (g.show !== show) g.e.style.opacity = g.show = show;
     if (show) { g.part.localToWorld(v.set(...g.at)).project(camera); g.e.style.transform = `translate(${((v.x + 1) / 2 * W).toFixed(1)}px,${((1 - v.y) / 2 * H).toFixed(1)}px) translate(-50%,-50%)`; }
   }
   let c = t < .22 ? 0 : t < .37 ? 1 : 2;
   if (t > first - .05) c = 3;
-  const past = scrollY > $('#portfolio').offsetTop - 40;
+  const past = scrollY > folio - 40;
   $('header').classList.toggle('solid', past); $('#rail').hidden = past || t > first - .05;
   rail.forEach((b, i) => i === c ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 
-function size() {
-  W = innerWidth; H = innerHeight;
+function buffers(n) {
+  ratio = n; renderer.setPixelRatio(n);
   renderer.setSize(W, H, false);
   renderer.getDrawingBufferSize(U.uRes.value);
   portal.setSize(U.uRes.value.x, U.uRes.value.y);
 }
-addEventListener('resize', size); size();
+function size() {
+  // On a phone the address bar comes and goes while you scroll. The canvas is as tall as the window without it, so that changes nothing here.
+  const w = innerWidth, h = $('#gl').clientHeight;
+  if (w !== W || h !== H) { W = w; H = h; buffers(ratio); }
+  measure();
+}
+addEventListener('resize', size); addEventListener('load', size); size();
+if (location.hash === '#portfolio') scrollTo(0, folio);
 
 // Doors answer to a click once the unit is built.
 const ray = new THREE.Raycaster(), at = new THREE.Vector2();
@@ -232,19 +250,22 @@ function frame(now) {
   born ||= now;
   if (scrollY !== seen) { seen = scrollY; moved = now; }
   const goal = toT(scrollY);
-  cur = still ? goal : cur + (goal - cur) * (1 - Math.exp(-dt * 5.5));
+  cur = still ? goal : cur + (goal - cur) * (1 - Math.exp(-dt * (coarse ? 11 : 7)));
   if (Math.abs(goal - cur) < 1e-5) cur = goal;
   if (!still) for (const a of ['x', 'y']) { px[a] += (px['t' + a] - px[a]) * Math.min(1, dt * 3); if (Math.abs(px['t' + a] - px[a]) < .0005) px[a] = px['t' + a]; }
-  U.uDraw.value = still || cur > .08 ? 1e5 : -40 + 330 * step(0, 3.2, (now - born) / 1000);
+  U.uDraw.value = still || cur > .08 ? 1e5 : -40 + 330 * Math.max(step(0, 3.2, (now - born) / 1000), clamp(cur / .04)); // scrolling finishes the drawing
   unit.tick(still ? 1 : dt);
   $('#more').classList.toggle('on', now - moved > 3500 && cur > .06 && cur < .95);
 
   // Draw only when something changed, and never behind the portfolio.
-  const state = [cur, px.x, px.y, U.uDraw.value, W, H, sharp, unit.stamp(), scrollY > $('#portfolio').offsetTop].join();
-  if (state !== last && scrollY <= $('#portfolio').offsetTop && !$('#view').open) {
+  const rest = now - moved > 350 && cur === goal;
+  const state = [cur, px.x, px.y, U.uDraw.value, W, H, rest && sharp !== moving, unit.stamp(), scrollY > folio].join();
+  if (state !== last && scrollY <= folio && !$('#view').open) {
+    const want = rest ? sharp : moving;
+    if (want !== ratio) buffers(want);
     draw(cur);
-    slow = slow * .95 + (gap > 30 ? 1 : 0) * .05;
-    if (slow > .7 && sharp > 1.3 && now - born > 4000) { sharp = Math.max(1.25, sharp * .85); slow = 0; renderer.setPixelRatio(sharp); size(); }
+    slow = slow * .92 + (gap > 21 ? 1 : 0) * .08;
+    if (slow > .6 && moving > 1 && now - born > 2500) { moving = Math.max(1, moving * .8); slow = 0; }
   } else if (state !== last) draw(cur, true);
   last = state;
   if (!hold) requestAnimationFrame(frame);
