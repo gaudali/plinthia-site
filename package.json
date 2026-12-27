@@ -1,0 +1,8 @@
+{
+  "name": "plinthia-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "nodemailer": "11.4.0"
+  }
+}

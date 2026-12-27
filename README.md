@@ -27,3 +27,7 @@ Client names, addresses and title blocks were removed from the sheets. Do the sa
 ## License
 
 The site code and original SVG marks are released under the MIT License. See `LICENSE`. The drawings in `public/sheets/` and `public/img/`, the images in `later/` and the raster brand assets remain copyright Julio C. Moreno and are not covered by it.
+
+## Quote emails
+
+`netlify/functions/quote-email.mjs` emails each verified quote request to julio@plinthiastudio.com through Zoho, with the client as the reply address. It needs `ZOHO_PASSWORD` (a Zoho application-specific password) in the Netlify environment variables. Without it nothing is sent and the requests stay in Netlify Forms.
