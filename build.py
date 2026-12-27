@@ -92,21 +92,21 @@ def preview(out, inner='#', home='#'):
     os.makedirs(f'{out}/home', exist_ok=True); os.makedirs(f'{out}/pages', exist_ok=True)
     views, all_ = [], {p[0]: p for p in pages()}
     t = page(*all_['home'], meta=search)
-    t = re.sub(r'href="(/[\w-]*/?)"', lambda m: f'href="{"#top" if m[1] == "/" else inner + "#" + slug[m[1]]}"' if m[1] in slug else m[0], t)
+    t = re.sub(r'href="(/[\w-]*/?)"', lambda m: (f'href="{"#top" if m[1] == "/" else inner + "#" + slug[m[1]]}"' if m[1] != '/work/' else 'href="#portfolio"') if m[1] in slug else m[0], t)
     t = t.replace('href="/services/#', f'href="{inner}#')
     with open(f'{out}/home/index.html', 'w') as f:
         f.write(rel(t))
-    for n in ('services', 'work', 'how-we-work', 'about', 'contact'):
+    for n in ('services', 'how-we-work', 'about', 'contact'):
         _, url, _, _, text = all_[n]
-        views.append(f'<div data-page="{n}"{" hidden" if views else ""}>{header(url)}{text.replace("<!--portfolio-->", PORTFOLIO)}{FOOT}</div>')
+        views.append(f'<div data-page="{n}"{" hidden" if views else ""}>{header(url)}{text}{FOOT}</div>')
     t = '\n'.join(views)
-    t = re.sub(r'href="(/[\w-]*/?)"', lambda m: f'href="{home}"' if m[1] == '/' else f'href="#{slug[m[1]]}"' if m[1] in slug else m[0], t)
+    t = re.sub(r'href="(/[\w-]*/?)"', lambda m: f'href="{home}"' if m[1] == '/' else f'href="{home}#portfolio"' if m[1] == '/work/' else f'href="#{slug[m[1]]}"' if m[1] in slug else m[0], t)
     router = '''<script>
-{const P=[...document.querySelectorAll('[data-page]')];const route=()=>{const h=location.hash.slice(1);if(h.startsWith('set-'))return;const p=P.find(x=>x.dataset.page===h)||(h&&document.getElementById(h)?.closest('[data-page]'))||P[0];
+{const P=[...document.querySelectorAll('[data-page]')];const route=()=>{const h=location.hash.slice(1);const p=P.find(x=>x.dataset.page===h)||(h&&document.getElementById(h)?.closest('[data-page]'))||P[0];
 P.forEach(x=>x.hidden=x!==p);if(h&&p.dataset.page!==h)document.getElementById(h).scrollIntoView();else scrollTo(0,0)};addEventListener('hashchange',route);route()}
 </script>'''
     with open(f'{out}/pages/index.html', 'w') as f:
-        f.write(rel(HEAD.format(title='plinthia website', meta=search, extra='') + f'<body class="page">{t}{VIEWER}<script src="/js/site.js"></script>\n{router}</body></html>\n'))
+        f.write(rel(HEAD.format(title='plinthia website', meta=search, extra='') + f'<body class="page">{t}<script src="/js/site.js"></script>\n{router}</body></html>\n'))
 
 
 if __name__ == '__main__':
