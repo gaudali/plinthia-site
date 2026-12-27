@@ -10,7 +10,7 @@ import html, os, re, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = f'{HERE}/public'
-SITE = 'https://www.plinthiastudio.com'
+SITE = 'https://plinthiastudio.com'
 NAV = [('Services', '/services/'), ('Portfolio', '/work/'), ('How we work', '/how-we-work/'), ('About', '/about/'), ('Contact', '/contact/')]
 PAGES = {'home': '/', 'services': '/services/', 'work': '/work/', 'how-we-work': '/how-we-work/', 'about': '/about/', 'contact': '/contact/', '404': '/404.html'}
 
