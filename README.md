@@ -10,8 +10,8 @@ The studio name is styled in lowercase: **plinthia**.
 
 - Single static page: HTML and CSS in `index.html` (no framework, no build step)
 - Hosted on [Netlify](https://www.netlify.com/)
-- Web fonts loaded from Google Fonts (Cormorant Garamond and Inter)
-- Schema.org JSON-LD for the practice and the person
+- Web fonts loaded from Google Fonts (Instrument Sans)
+- Quote form through Netlify Forms (form name: `quote`)
 - Brand marks in `brand/`; portfolio sheets in `img/` (WebP, with smaller `-t` thumbnails)
 
 To preview locally, open `index.html` in a browser or serve the folder with any static file server.
@@ -19,7 +19,7 @@ To preview locally, open `index.html` in a browser or serve the folder with any 
 ## Structure
 
 ```
-index.html              # page, styles, and structured data
+index.html              # page, styles, and script
 favicon.ico
 apple-touch-icon.png
 brand/                  # logos, wordmark, and column mark (SVG and PNG)
