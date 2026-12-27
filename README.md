@@ -1,35 +1,27 @@
 # plinthia
 
-Professional website of Julio C. Moreno, Architect: shop drawings for custom cabinetry, millwork, and furniture, offered as remote overflow to woodworking shops and drafting firms.
-
-Live site: [https://plinthia.netlify.app](https://plinthia.netlify.app)
+Website of plinthia, Julio C. Moreno's studio: shop drawings for US cabinet shops, millwork companies and drafting firms, plus a separate section for his own architecture and furniture.
 
 The studio name is styled in lowercase: **plinthia**.
 
-## Stack
+## Edit and build
 
-- Single static page: HTML and CSS in `index.html` (no framework, no build step)
-- Hosted on [Netlify](https://www.netlify.com/)
-- Web fonts loaded from Google Fonts (Instrument Sans)
-- Quote form through Netlify Forms (form name: `quote`)
-- Brand marks in `brand/`; portfolio sheets in `img/` (WebP, with smaller `-t` thumbnails)
-
-To preview locally, open `index.html` in a browser or serve the folder with any static file server.
-
-## Structure
+Page text lives in `src/`, one file per page. The header, footer, menus and the list of work samples live in `build.py`. After a change:
 
 ```
-index.html              # page, styles, and script
-favicon.ico
-apple-touch-icon.png
-brand/                  # logos, wordmark, and column mark (SVG and PNG)
-img/                    # anonymized shop-drawing sheets and thumbnails
+python3 build.py                 # rewrites the pages
+python3 -m http.server           # then open http://localhost:8000
 ```
 
-Client names, addresses, and title blocks were removed from the published sheets.
+Commit the generated folders too. Netlify serves them as they are, with no build step.
+
+- `site.css`, `site.js`: styles and scripts for every page
+- `brand/`: logos. `img/`: drawings (WebP), with smaller `-t` thumbnails
+- Forms use Netlify Forms: `quote` and `architecture`
+- Slots with class `pend` are waiting for Julio's own images. Fill or remove them before launch.
+
+Client names, addresses and title blocks were removed from the published sheets.
 
 ## License
 
-The site code (HTML, CSS, and original SVG marks) is released under the MIT License. See `LICENSE`.
-
-The portfolio photographs and drawing images in `img/` and the raster brand assets remain copyright Julio C. Moreno. They are shown here as published on the live site and are not covered by the MIT License.
+The site code and original SVG marks are released under the MIT License. See `LICENSE`. The images in `img/` and the raster brand assets remain copyright Julio C. Moreno and are not covered by it.

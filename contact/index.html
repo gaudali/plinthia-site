@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request a quote | plinthia</title>
+<meta name="description" content="Request a quote for shop drawings.">
+<link rel="canonical" href="https://plinthiastudio.com/contact/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plinthiastudio.com/contact/">
+<meta property="og:title" content="Request a quote | plinthia">
+<meta property="og:description" content="Request a quote for shop drawings.">
+<meta property="og:image" content="https://plinthiastudio.com/img/w01.webp">
+<meta name="theme-color" content="#1E3B33">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<header class="dark"><div class="bar"><div class="top"><a href="/" aria-label="plinthia, home"><img src="/brand/plinthia-logo-dark-bg.svg" alt="plinthia"></a><nav aria-label="Main"><a href="/services/">Services</a><a href="/work/">Work</a><a href="/how-we-work/">How we work</a><a href="/about/">About</a><a href="/contact/" aria-current=page>Contact</a></nav></div></div></header>
+<main><section class="band dark" style="padding-top:clamp(36px,6vw,88px)"><div class="in ask">
+  <div><h1 style="font-size:clamp(38px,4.6vw,64px)">Tell us what you need drawn</h1><p>Send the basics and a link to your drawings if you have them. You will get a scope and a price back.</p><p><a href="mailto:julio@plinthiastudio.com">julio@plinthiastudio.com</a></p></div>
+  <form name="quote" method="POST" data-netlify="true" netlify-honeypot="website" id="quote">
+    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave empty<input name="website" id="f-hp" tabindex="-1"></label></p>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Company<input id="f-company" name="company" autocomplete="organization" required></label>
+    <label class="w">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label class="w">What needs drawing, and by when<textarea id="f-msg" name="message" required></textarea></label>
+    <label class="w">Link to drawings (optional)<input id="f-link" name="link" type="url" placeholder="https://"></label>
+    <div class="w"><button class="btn">Request a quote</button></div><p class="w" id="sent" role="status"></p>
+  </form>
+</div></section></main>
+<footer><div class="in"><p>© 2026 plinthia. For projects in the United States, plinthia provides shop drawings and drafting only, not architectural or engineering services.</p><p><a href="/architecture/">Architecture and furniture by Julio C. Moreno</a></p></div></footer>
+
+<script src="/site.js"></script>
+</body></html>
