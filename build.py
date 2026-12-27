@@ -41,9 +41,14 @@ HOME = '''<link rel="stylesheet" href="/home.css">
 '''
 
 
+# The word takes the colour of the page, because the home header goes from light to dark.
+with open(f'{HERE}/public/brand/plinthia-logo-light-bg.svg') as f:
+    LOGO = f.read().strip().replace('<svg ', '<svg role="img" aria-label="plinthia, home" ', 1).replace('fill="#1E3B33"', 'fill="currentColor"')
+
+
 def header(url):
     links = ''.join(f'<a href="{u}"{" aria-current=page" if u == url else ""}>{n}</a>' for n, u in NAV)
-    return (f'<header class="site"><a class="logo" href="/">plinthia</a><nav aria-label="Main">{links}</nav>'
+    return (f'<header class="site"><a class="logo" href="/">{LOGO}</a><nav aria-label="Main">{links}</nav>'
             f'<details class="menu"><summary>Menu</summary><nav aria-label="Main">{links}</nav></details></header>')
 
 

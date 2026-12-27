@@ -11,12 +11,12 @@ h2{font-size:clamp(32px,4.4vw,68px)}h3{font-size:24px;line-height:1.15;letter-sp
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;background:var(--ink);color:#fff;font:600 17px "Instrument Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .dark .btn,#contact .btn{background:#fff;color:var(--night)}.btn:hover{text-decoration:underline;text-underline-offset:4px}
 
-header.site{display:flex;justify-content:space-between;align-items:center;padding:16px var(--side)}
-.logo{font-weight:600;font-size:24px;letter-spacing:-.03em;text-decoration:none;padding:6px 0}
+header.site{display:flex;justify-content:space-between;align-items:center;padding:12px var(--side)}
+.logo svg{display:block;height:58px;width:auto}
 .site nav{display:flex;gap:4px 26px}.site nav a{text-decoration:none;font-size:16px;padding:10px 0}
 .site nav a:hover,.site nav [aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 .menu{display:none;position:relative}.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:9px 0;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}.menu summary::-webkit-details-marker{display:none}
-@media(max-width:760px){.site>nav{display:none}.menu{display:block}.menu nav{position:absolute;right:0;top:100%;z-index:5;flex-direction:column;gap:0;background:#fff;color:var(--ink);padding:10px 22px;width:220px}.menu nav a{padding:12px 0;font-size:19px}}
+@media(max-width:760px){.logo svg{height:50px}.site>nav{display:none}.menu{display:block}.menu nav{position:absolute;right:0;top:100%;z-index:5;flex-direction:column;gap:0;background:#fff;color:var(--ink);padding:10px 22px;width:220px}.menu nav a{padding:12px 0;font-size:19px}}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 40px;background:var(--night);color:var(--soft);padding:26px var(--side) 30px;font-size:15px}footer a{display:inline-block;padding:4px 0}
 
 /* Inner pages */
