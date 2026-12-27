@@ -110,9 +110,11 @@ export function buildUnit({ real, ink, lines, U, coarse, anisotropy }) {
   box([128, 27, -8], [147, 27.4, 7], M.sink, sk); box([127.6, 27, -8], [128, 34.7, 7], M.sink, sk); box([147, 27, -8], [147.4, 34.7, 7], M.sink, sk);
   box([128, 27, -8.4], [147, 34.7, -8], M.sink, sk); box([128, 27, 7], [147, 34.7, 7.4], M.sink, sk);
   const arc = new THREE.CatmullRomCurve3([[0, 0, 0], [0, 8, 0], [0, 10.6, .7], [0, 12.6, 3], [0, 12.4, 5.6], [0, 10.6, 7], [0, 9.4, 7.2]].map(p => new THREE.Vector3(...p)));
-  add(new THREE.TubeGeometry(arc, 48, .42, 14), [137, 36, -9.2], M.steel, sk, { edge: 60 });
-  add(new THREE.CylinderGeometry(.85, .95, 3, 24), [137, 37.5, -9.2], M.steel, sk);
-  add(new THREE.CylinderGeometry(.22, .22, 2.6, 12).rotateZ(Math.PI / 2), [138.8, 38, -9.2], M.steel, sk);
+  const tap = add(new THREE.TubeGeometry(arc, 48, .42, 14), [137, 36, -9.2], M.steel, sk, { line: null });
+  const side = arc.getPoints(24); // round parts have no edges of their own, so the drawing shows the two sides of the pipe
+  for (const x of [-.45, .45]) tap.add(lines(side.slice(1).flatMap((p, i) => [x, side[i].y, side[i].z, x, p.y, p.z]), thin));
+  add(new THREE.CylinderGeometry(.85, .95, 3, 24), [137, 37.5, -9.2], M.steel, sk, { line: null });
+  add(new THREE.CylinderGeometry(.22, .22, 2.6, 12).rotateZ(Math.PI / 2), [138.8, 38, -9.2], M.steel, sk, { line: null });
   box([125, 0, -10.5], [173, 4, 11], M.kick); box([125, 4, -10.9], [149, 4.75, 13], M.dim); box([148.6, 4, -10.9], [149.4, 34.7, 13.1], M.dim);
 
   // Wine cooler: 24 inches, glass front
