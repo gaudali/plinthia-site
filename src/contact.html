@@ -1,0 +1,16 @@
+Request a quote | plinthia
+Request a quote for shop drawings.
+<main>
+<section class="band dark first"><div class="in ask">
+  <div><h1>Tell us what you need drawn</h1><p>Send the basics and a link to your drawings if you have them. You will get a scope and a price back.</p><p><a href="mailto:julio@plinthiastudio.com">julio@plinthiastudio.com</a></p></div>
+  <form name="quote" method="POST" data-netlify="true" netlify-honeypot="website" id="quote">
+    <input type="hidden" name="form-name" value="quote"><p hidden><label>Leave empty<input name="website" id="f-hp" tabindex="-1"></label></p>
+    <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Company<input id="f-company" name="company" autocomplete="organization" required></label>
+    <label class="w">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+    <label class="w">What needs drawing, and by when<textarea id="f-msg" name="message" required></textarea></label>
+    <label class="w">Link to drawings (optional)<input id="f-link" name="link" type="url" placeholder="https://"></label>
+    <div class="w"><button class="btn">Request a quote</button></div><p class="w" id="sent" role="status"></p>
+  </form>
+</div></section>
+</main>
