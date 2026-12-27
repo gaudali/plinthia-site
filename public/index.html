@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>plinthia | Shop drawings for cabinet and millwork shops</title>
+<meta name="description" content="Shop drawings for US cabinet shops, millwork companies and drafting firms: kitchens, built-ins, closets, vanities and furniture, drawn in AutoCAD.">
+<link rel="canonical" href="https://www.plinthiastudio.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.plinthiastudio.com/">
+<meta property="og:title" content="plinthia | Shop drawings for cabinet and millwork shops">
+<meta property="og:description" content="Shop drawings for US cabinet shops, millwork companies and drafting firms: kitchens, built-ins, closets, vanities and furniture, drawn in AutoCAD.">
+<meta property="og:image" content="https://www.plinthiastudio.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10231d">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/home.css">
+<script type="importmap">{"imports":{"three":"/js/vendor/three.module.js"}}</script>
+</head>
+<body class="home">
+<header class="site"><a class="logo" href="/">plinthia</a><nav aria-label="Main"><a href="/services/">Services</a><a href="/work/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav><details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="/services/">Services</a><a href="/work/">Portfolio</a><a href="/how-we-work/">How we work</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="rail" role="group" aria-label="Chapters"></div>
+<main id="top">
+<div id="track">
+  <div id="part1"></div><div id="part2"></div>
+  <section class="cap big" data-in="-1" data-out=".05"><h1>Shop drawings your shop can build from.</h1>
+    <div class="start"><button id="go" type="button"><i aria-hidden="true"></i><span class="mouse">Scroll down to watch this drawing get built</span><span class="touch">Swipe up to see it get built</span></button><a href="#portfolio">Go to the portfolio</a></div></section>
+  <section class="cap" data-in=".12" data-out=".20"><h2>Every line has a depth behind it.</h2><p>This is a wall we drew: 175 inches of cabinets, shelves and a wet bar.</p></section>
+  <section class="cap" data-in=".25" data-out=".335"><h2>Every part, resolved before you cut.</h2><p>Thicknesses, reveals, recesses and hardware are settled on the sheet, not on the shop floor.</p></section>
+  <section class="cap" data-in=".40" data-out=".475"><h2>Then it gets built.</h2><p>White oak, stone and glass, at the dimensions on the drawing.</p></section>
+  <section class="cap" data-in=".50" data-out=".565"><h2>The inside is drawn too.</h2><p>Adjustable shelves, door swings, the toe kick. <span class="tip"></span></p></section>
+  <section class="cap" data-in=".60" data-out=".655"><h2>Down to the hidden light strip.</h2><p>Half-inch glass shelves, an 11-inch recess and a stone backsplash.</p></section>
+  <div id="works"></div>
+</div>
+<section id="portfolio">
+  <h2>Portfolio</h2>
+  <p>Open any project and zoom into its sheets. The dimensions, notes and details are the real ones.</p>
+  <div id="kinds" role="group" aria-label="Type of work"></div>
+  <div id="cards"></div>
+</section>
+<section id="services">
+  <h2>What we draw</h2>
+  <div class="offer">
+    <a href="/services/#cabinetry"><h3>Cabinetry and millwork shop drawings</h3><p>Plans, elevations, sections and details, dimensioned and ready for approval and fabrication.</p></a>
+    <a href="/services/#submittals"><h3>Submittals and revisions</h3><p>Redlines and field dimensions go into the set at each review round, through approval.</p></a>
+    <a href="/services/#furniture"><h3>Custom furniture drawings</h3><p>From a sketch or a designer’s drawing to something a bench can follow.</p></a>
+    <a href="/services/#overflow"><h3>Overflow for drafting firms</h3><p>We draft behind your name, in your title block and to your standards.</p></a>
+  </div>
+</section>
+<section id="contact">
+  <h2>Send us the design. We send back shop drawings.</h2><p>Kitchens, built-ins, vanities and furniture, drawn in AutoCAD for US shops.</p>
+  <a class="btn" href="/contact/">Request a quote</a>
+</section>
+</main>
+<button id="more" type="button" tabindex="-1"><i aria-hidden="true"></i><span>Keep scrolling</span></button>
+<div id="tags" aria-hidden="true"></div>
+<p id="fail" hidden>This experience needs WebGL, which is turned off in this browser.</p>
+<footer><p>© 2027 plinthia</p><p><a href="mailto:julio@plinthiastudio.com">julio@plinthiastudio.com</a></p></footer>
+<dialog id="view" aria-labelledby="vname">
+  <div id="stage"><img id="sheet" alt="" draggable="false"><p id="wait">Loading sheet</p></div>
+  <div id="info"><h2 id="vname"></h2><p id="vtext"></p><div id="tabs" role="group" aria-label="Sheets"></div></div>
+  <div id="tools"><button type="button" data-z="1.5" aria-label="Zoom in">+</button><button type="button" data-z=".667" aria-label="Zoom out">&minus;</button><button type="button" data-z="0">Fit</button><button type="button" id="next">Next project</button><button type="button" id="shut">Close</button></div>
+</dialog>
+<script type="module" src="/js/portfolio.js"></script>
+<script type="module" src="/js/app.js"></script>
+<script src="/js/site.js"></script>
+</body></html>

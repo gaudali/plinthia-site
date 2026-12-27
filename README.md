@@ -1,27 +1,29 @@
 # plinthia
 
-Website of plinthia, Julio C. Moreno's studio: shop drawings for US cabinet shops, millwork companies and drafting firms, plus a separate section for his own architecture and furniture.
+Website of plinthia, Julio C. Moreno's studio: shop drawings for US cabinet shops, millwork companies and drafting firms.
 
 The studio name is styled in lowercase: **plinthia**.
 
 ## Edit and build
 
-Page text lives in `src/`, one file per page. The header, footer, menus and the list of work samples live in `build.py`. After a change:
+Netlify serves `public/` as it is (`netlify.toml`), with no build step. Page text lives in `src/`; the menu, footer and page frame live in `build.py`. After a change:
 
 ```
-python3 build.py                 # rewrites the pages
-python3 -m http.server           # then open http://localhost:8000
+python3 build.py                              # rewrites the pages in public/
+python3 -m http.server --directory public     # then open http://localhost:8000
 ```
 
-Commit the generated folders too. Netlify serves them as they are, with no build step.
+Commit the generated pages too.
 
-- `site.css`, `site.js`: styles and scripts for every page
-- `brand/`: logos. `img/`: drawings (WebP), with smaller `-t` thumbnails
-- Forms use Netlify Forms: `quote` and `architecture`
-- Slots with class `pend` are waiting for Julio's own images. Fill or remove them before launch.
+- `public/site.css`: every page. `public/home.css`: the scroll experience on the home page
+- `public/js/model.js`: the TV and bar unit, modelled from its drawing in inches. `app.js`: camera, chapters and text. `space.js`: the floating sheets
+- `public/js/projects.js`: the portfolio list. Files go in `public/sheets/`: `<id>-<n>.webp` for each full sheet, `<id>-h.webp` for the main view, `<id>-h-t.webp` for its thumbnail
+- `public/js/vendor/`: Three.js 0.187.0 (MIT)
+- The contact form uses Netlify Forms, form name `quote`
+- `later/architecture/`: Julio's own work, kept for a later section. Not public
 
-Client names, addresses and title blocks were removed from the published sheets.
+Client names, addresses and title blocks were removed from the sheets. Do the same with every new one.
 
 ## License
 
-The site code and original SVG marks are released under the MIT License. See `LICENSE`. The images in `img/` and the raster brand assets remain copyright Julio C. Moreno and are not covered by it.
+The site code and original SVG marks are released under the MIT License. See `LICENSE`. The drawings in `public/sheets/` and `public/img/`, the images in `later/` and the raster brand assets remain copyright Julio C. Moreno and are not covered by it.
